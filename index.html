@@ -104,6 +104,14 @@ body, input, select, textarea, button {font-family:Amiri, 'Amiri', Arial, serif;
 
 .datebox{border:1px solid #BEB39A;border-radius:10px;padding:10px;background:#F2F0EB}.datechoices{display:flex;gap:8px;margin:6px 0}.datechoices button,.choice-button{background:#F2F0EB;color:#1D2739;border:1px solid #BEB39A;border-radius:10px;padding:8px 12px;font-size:14pt;text-align:right;cursor:pointer;touch-action:manipulation}.datechoices button[aria-pressed=true],.choice-button[aria-pressed=true]{background:#D8F0EF;border-color:#4BA46E}.choice-button{max-width:100%;white-space:normal}.checks .choice-button{width:100%}.phrase-panel{margin:6px 0 12px;border:1px solid #BEB39A;border-radius:9px;padding:7px;background:#F2F0EB;grid-column:1/-1}.phrase-panel summary{cursor:pointer;color:#1D2739;font-size:14pt;font-weight:bold}.quick-options button{font-size:14pt;touch-action:manipulation}.quick-options{min-width:0}
 @media print{.print-sheet{min-height:274mm;outline:none;border:1.6pt solid #1D2739;box-shadow:inset 0 0 0 3pt #fff,inset 0 0 0 4pt #BEB39A;padding:7mm; -webkit-print-color-adjust:exact;print-color-adjust:exact}.pr-title{border:1pt solid #1D2739}.pr-section h3{border-bottom:0.5pt solid #A8A8A8}.pr-foot{text-align:left;font-size:9pt}.pr-head img{width:76px}.pr-signs{break-inside:avoid}.pr-table tr{break-inside:avoid}}
+
+#certificatePanel{max-width:190mm;margin:12px auto;padding:18px;background:white;border:2px solid #BEB39A;border-radius:12px} #certificatePanel h2{margin-top:0} #certificatePanel button{margin:8px 4px} #printReport.stage{display:block!important;position:absolute;top:0;left:-10000px;width:180mm;visibility:hidden;pointer-events:none}
+#printReport{font-family:Amiri,Arial,serif;font-size:14pt;line-height:1.13;color:#1D2739;direction:rtl}
+#printReport .print-sheet{box-sizing:border-box;width:180mm;min-height:0;height:auto;margin:0 auto;padding:6mm;border:1.5pt solid #1D2739;outline:0;box-shadow:inset 0 0 0 3pt white,inset 0 0 0 4pt #BEB39A;display:flex;flex-direction:column;break-inside:avoid;page-break-inside:avoid;background:white}
+#printReport .pr-head{display:flex;align-items:center;gap:10px;border-bottom:3pt solid #4BA46E;padding:0 0 3px;margin:0 0 4px;font-size:12pt;line-height:1.1} #printReport .pr-head img{width:70px;height:auto} #printReport .pr-title{background:#1D2739;color:white;text-align:center;padding:3px;font-size:18pt;font-weight:bold;border-radius:5px;border:1pt solid #1D2739} #printReport .pr-sub{text-align:center;color:#4D7DB3;font-size:12pt;margin:2px 0 3px}
+#printReport .pr-section{margin:3px 0;break-inside:avoid} #printReport .pr-section h3{font-size:14pt;line-height:1.1;background:#D8F0EF;border-right:4px solid #4BA46E;margin:0 0 2px;padding:1px 5px} #printReport .pr-section:nth-of-type(even) h3{background:#E5DDFB;border-color:#7B57EA} #printReport .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px} #printReport .pr-item{font-size:14pt;line-height:1.13;white-space:normal;overflow-wrap:anywhere;margin:0} #printReport .pr-signs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0;border-top:1px solid #BEB39A;padding-top:3px;text-align:center;font-size:12pt;line-height:1.12} #printReport .pr-signs img{display:block;width:100%;height:27px;object-fit:contain} #printReport .pr-foot{text-align:left;font-size:9pt;font-weight:normal;border-top:1px solid #BEB39A;padding-top:3px;margin-top:auto} #printReport .pr-table{width:100%;border-collapse:collapse;font-size:14pt;table-layout:fixed;line-height:1.13} #printReport .pr-table th,#printReport .pr-table td{border:1px solid #A8A8A8;padding:3px;overflow-wrap:anywhere} #printReport .pr-table th{background:#D8F0EF} #printReport .pr-table th:first-child{width:9%} #printReport .pr-table img{max-height:35px;width:100%;object-fit:contain} #printReport .pr-photos{display:grid;grid-template-columns:1fr 1fr;gap:6px} #printReport .pr-photos img{width:100%;height:160px;object-fit:contain} #printReport .pr-photos figure{margin:0;border:1px solid #CACACA;padding:4px} #printReport .pr-photos figcaption{font-size:12pt}
+#printReport .cert-content{text-align:center;padding:12mm 5mm 5mm;line-height:1.6;font-size:17pt;overflow-wrap:anywhere} #printReport .cert-name{font-size:22pt;font-weight:bold;color:#1D2739;margin:7mm 0;color:#4D7DB3} #printReport .cert-title{font-size:27pt;color:#1D2739;border-bottom:2px solid #BEB39A;margin:5mm 0;padding:3mm} #printReport .cert-signs{display:grid;grid-template-columns:1fr 1fr;gap:10mm;text-align:center;font-size:14pt;margin:7mm 0} #printReport .cert-signs img{height:40px;max-width:100%;object-fit:contain}
+@media print{@page{size:A4 portrait;margin:10mm}body{padding:0!important;margin:0!important}body>#certificatePanel{display:none!important}#printReport{display:block!important;position:static!important;visibility:visible!important;width:auto!important}#printReport *{-webkit-print-color-adjust:exact;print-color-adjust:exact}#printReport .print-sheet{width:180mm;min-height:0;max-height:none;box-decoration-break:slice; -webkit-box-decoration-break:slice;page-break-after:auto;break-after:auto}#printReport .print-sheet+.print-sheet{break-before:page;page-break-before:always}#printReport .pr-section{break-inside:avoid} }
 </style>
 </head>
 <body>
@@ -213,8 +221,8 @@ body, input, select, textarea, button {font-family:Amiri, 'Amiri', Arial, serif;
 </form>
 </main><div aria-hidden="true" id="printReport"></div>
 <p class="status" id="status" role="status"></p>
-<div class="actions">
-<button class="primary" onclick="document.fonts.ready.then(()=&gt;{buildPrint();window.print()})" type="button">🖨 طباعة / حفظ PDF</button>
+<div class="actions"><button type="button" class="gold" onclick="openCertificate()">شهادة شكر للأسرة</button>
+<button class="primary" onclick="printCard()" type="button">🖨 طباعة / حفظ PDF</button>
 <button onclick="saveFile()" type="button">حفظ نسخة في الملفات</button>
 <button class="gold" onclick="saveDevice()" type="button">حفظ على الجهاز</button>
 <button onclick="loadDevice()" type="button">استرجاع من الجهاز</button>
@@ -222,7 +230,7 @@ body, input, select, textarea, button {font-family:Amiri, 'Amiri', Arial, serif;
 <input accept=".json,application/json" hidden="" id="restore" type="file"/>
 <button onclick="newCard()" type="button">بطاقة جديدة</button>
 </div>
-<script>
+<div id="certificatePanel" hidden><h2>شهادة شكر وتقدير للأسرة</h2><div class="grid"><label>اسم الطالبة<input id="certStudent" placeholder="اسم الطالبة"/></label><label>اسم ولي الأمر / الأسرة<input id="certGuardian" placeholder="اسم ولي الأمر أو الأسرة"/></label></div><label>سبب التكريم<textarea id="certReason">تعاونكم المثمر ومشاركتكم الفاعلة في دعم تعلم الطالبة وتعزيز تميزها الدراسي.</textarea></label><button type="button" class="primary" onclick="printCertificate()">طباعة شهادة الشكر / حفظ PDF</button><button type="button" onclick="document.getElementById('certificatePanel').hidden=true">إغلاق</button></div><script>
 const areas=['مشاركة الأسرة في التجارب العلمية','المشاركة في المشاريع الدراسية','متابعة التحصيل الدراسي','متابعة الواجبات والمهام','متابعة الحفظ والتلاوة','الاستعداد للاختبارات','دعم الطالبات المتعثرات','رعاية الطالبات المتميزات','المشاركة في الأنشطة الإثرائية','المشاركة في المسابقات التعليمية','تنمية المهارات الرقمية','تنمية مهارات القراءة والكتابة','تعزيز القيم الإسلامية والوطنية','مشاركة الأسرة بخبراتها وتخصصاتها','تقديم ورشة أو تجربة تعليمية من ولي الأمر'];
 const goals=['تعزيز الشراكة بين المدرسة والأسرة','رفع مستوى التحصيل الدراسي','تنمية المهارات العملية','زيادة دافعية الطالبة للتعلم','تعزيز القيم والسلوك الإيجابي','تنمية المسؤولية الذاتية'];
 const features=['المبادرة والتعاون الإيجابي','الإبداع والابتكار','الحرص على التحصيل الدراسي','جودة تنفيذ المشاريع والتجارب','الالتزام بالمواعيد والمهام','التواصل الفعال مع المعلمة','الدعم النفسي والمعنوي','تحفيز الطالبة على التعلم','توفير بيئة منزلية محفزة','مشاركة الخبرات والتخصصات','تقديم أفكار إثرائية','تعزيز القيم الإسلامية','جودة الشواهد والمشاركات','استمرارية المتابعة الأسرية'];
@@ -262,7 +270,7 @@ for(const id of ['teacherSig','principalSig','familySig']){let host=document.get
 ['input','change'].forEach(ev=>f.addEventListener(ev,updateAll));
 document.getElementById('gregBtn').onclick=()=>{f.elements.namedItem('calendar').value='gregory';setCardDate();syncCalendar();};document.getElementById('hijBtn').onclick=()=>{f.elements.namedItem('calendar').value='hijri';syncCalendar();};setCardDate(true);f.elements.namedItem('date').addEventListener('change',()=>{setCardDate();updateAll();});updateAll();
 
-function buildPrint(){
+function buildPrintOriginal(){
  updateAll(); const host=document.getElementById('printReport');host.replaceChildren();const v=k=>f.elements.namedItem(k)?.value?.trim()||'';const arr=k=>[...f.querySelectorAll('input[name="'+k+'"]:checked')].map(x=>x.value).join('، ');const make=(tag,cls,txt,parent)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;if(parent)parent.append(n);return n;};const add=(parent,label,value,blank=false)=>{if(!value&&!blank)return;let n=make('div','pr-item','',parent);make('b','',label+' : ',n);n.append(document.createTextNode(value||'........................'));};const section=(sheet,title)=>{let n=make('div','pr-section','',sheet);make('h3','',title,n);return n;};const header=(sheet,title)=>{let h=make('div','pr-head','',sheet);let im=make('img','','',h);im.src=document.querySelector('.logo').src;let t=make('div','','',h);make('strong','','وزارة التعليم',t);make('div','',v('district')||'إدارة تعليم جدة',t);make('div','',document.getElementById('schoolPrintHeader').textContent,t);make('div','pr-title',title,sheet);};const footer=sheet=>make('div','pr-foot','تصميم المعلمة / فاطمة المزيني',sheet);
  let sheet=make('article','print-sheet','',host);header(sheet,'بطاقة تفعيل الشراكة الأسرية');make('div','pr-sub','أسرة ومعلمة… شراكة تصنع التميز',sheet);
  let sec=section(sheet,'البيانات الأساسية'),g=make('div','pr-grid','',sec);for(let [k,l] of [['teacher','المعلمة المنفذة'],['principal','مديرة المدرسة'],['subject','المادة الدراسية'],['class','الصف والفصل'],['studentOrGroup','الطالبة / المجموعة'],['guardian','ولي الأمر / الأسرة'],['studentsCount','عدد الطالبات'],['familiesCount','عدد الأسر']])add(g,l,k==='date'&&v(k)?new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{day:'numeric',month:'numeric',year:'numeric'}).format(new Date(v(k)+'T12:00:00')):v(k),['teacher','principal','subject','class','date','hijri','day'].includes(k));add(g,'التاريخ واليوم',v('day')+'، '+(v('calendar')==='hijri'?v('hijri'):v('date')+' م'),true);add(sec,'عنوان الشراكة',v('title'),true);
@@ -288,6 +296,39 @@ function quickField(name,phrases){const field=f.elements.namedItem(name);if(!fie
 for(const [name,phrases] of Object.entries(phraseSets))quickField(name,phrases);
 for(const [group,name] of [['areas','areaOther'],['goals','goalOther'],['features','featureOther'],['recommendations','recommendOther']]){const box=document.createElement('div');box.className='quick-options no-print';const b=document.createElement('button');b.type='button';b.className='edit-option';b.textContent='✎ تعديل العبارات المختارة';b.onclick=()=>{const field=f.elements.namedItem(name),checked=[...f.querySelectorAll('input[name="'+group+'"]:checked')];const vals=checked.map(x=>x.value);if(vals.length){field.value=[field.value,...vals].filter(Boolean).join('، ');checked.forEach(x=>x.checked=false);}field.focus();field.dispatchEvent(new Event('input',{bubbles:true}));};const a=document.createElement('button');a.type='button';a.textContent='＋ إضافة عبارة خاصة';a.onclick=()=>f.elements.namedItem(name).focus();box.append(b,a);document.getElementById(group).after(box);}
 
-window.addEventListener('beforeprint',buildPrint);
+
+
+let printMode='card';
+const ph=document.getElementById('printReport');
+function fitPages(){
+ const originals=[...ph.children]; ph.replaceChildren(); ph.classList.add('stage');
+ const max=242*96/25.4;
+ for(const original of originals){
+ const head=original.querySelector('.pr-head'),title=original.querySelector('.pr-title'),sub=original.querySelector('.pr-sub'),foot=original.querySelector('.pr-foot');
+ let page, currentFoot;
+ const start=()=>{page=document.createElement('article');page.className='print-sheet';ph.append(page);if(head)page.append(head.cloneNode(true));if(title)page.append(title.cloneNode(true));if(sub)page.append(sub.cloneNode(true));currentFoot=foot?foot.cloneNode(true):document.createElement('div');page.append(currentFoot);};
+ const put=node=>{page.insertBefore(node,currentFoot);if(page.getBoundingClientRect().height>max && page.children.length>(head?1:0)+(title?1:0)+(sub?1:0)+2){node.remove();start();page.insertBefore(node,currentFoot);}};
+ start();
+ for(const child of [...original.children]){
+ if(child===head||child===title||child===sub||child===foot)continue;
+ if(child.classList.contains('pr-section')){
+ const photos=child.querySelector('.pr-photos'),table=child.querySelector('.pr-table');
+ if(photos && photos.children.length>2){let a=[...photos.children];for(let i=0;i<a.length;i+=2){const n=child.cloneNode(false);n.append(child.querySelector('h3').cloneNode(true));const b=photos.cloneNode(false);a.slice(i,i+2).forEach(x=>b.append(x));n.append(b);put(n);}continue;}
+ if(table && table.tBodies[0].rows.length>8){let a=[...table.tBodies[0].rows];for(let i=0;i<a.length;i+=8){const n=child.cloneNode(false);n.append(child.querySelector('h3').cloneNode(true));const t=table.cloneNode(false);t.append(table.tHead.cloneNode(true));const b=t.createTBody();a.slice(i,i+8).forEach(x=>b.append(x));n.append(t);put(n);}continue;}
+ }
+ for(const n of child.querySelectorAll('.pr-item')){for(const txt of [...n.childNodes])if(txt.nodeType===3)txt.textContent=txt.textContent.replace(/\s*\n\s*/g,' ؛ ');}
+ put(child);
+ }
+ }
+ // fixed minimum is deliberately below the printable area on iOS, unlike the old 274mm minimum.
+ for(const page of ph.children){if(page.getBoundingClientRect().height<max)page.style.minHeight='242mm';}
+ ph.classList.remove('stage');
+}
+function buildPrint(){buildPrintOriginal();fitPages();}
+function printCard(){printMode='card';buildPrint();window.print();}
+function openCertificate(){const panel=document.getElementById('certificatePanel');const val=k=>f.elements.namedItem(k)?.value||'';document.getElementById('certStudent').value=val('studentOrGroup');document.getElementById('certGuardian').value=val('guardian');panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'center'});}
+function buildCertificate(){updateAll();ph.replaceChildren();const v=k=>f.elements.namedItem(k)?.value?.trim()||'';const make=(tag,cl,txt,parent)=>{const e=document.createElement(tag);e.className=cl;e.textContent=txt;if(parent)parent.append(e);return e;};const p=make('article','print-sheet','',ph);p.style.minHeight='242mm';const h=make('div','pr-head','',p);let im=make('img','','',h);im.src=document.querySelector('.logo').src;const ht=make('div','','',h);make('strong','','وزارة التعليم',ht);make('div','',v('district')||'إدارة تعليم جدة',ht);make('div','',document.getElementById('schoolPrintHeader').textContent,ht);const c=make('div','cert-content','',p);make('div','cert-title','شهادة شكر وتقدير',c);make('div','','تتقدم إدارة المدرسة والمعلمة بخالص الشكر والتقدير إلى',c);make('div','cert-name',document.getElementById('certGuardian').value.trim(),c);const student=document.getElementById('certStudent').value.trim();if(student)make('div','','أسرة الطالبة / '+student,c);make('div','',document.getElementById('certReason').value.trim(),c);make('div','','فشكرًا لعطائكم، وبارك الله جهودكم، وجعل تعاونكم سببًا لمزيد من النجاح والتميز.',c);make('div','','التاريخ: '+v('day')+'، '+(v('calendar')==='hijri'?v('hijri'):v('date')+' م'),c);const sig=make('div','cert-signs','',p);for(const [label,key,id] of [['المعلمة','teacher','teacherSig'],['مديرة المدرسة','principal','principalSig']]){const d=make('div','',label,sig);make('div','',v(key),d);if(staff[id]?.value){const image=make('img','','',d);image.src=staff[id].value;}}make('div','pr-foot','تصميم المعلمة / فاطمة المزيني',p);}
+function printCertificate(){if(!document.getElementById('certGuardian').value.trim()||!document.getElementById('certStudent').value.trim()){alert('أدخلي اسم الطالبة واسم ولي الأمر أو الأسرة.');return;}printMode='certificate';buildCertificate();window.print();}
+window.addEventListener('beforeprint',()=>{if(printMode==='certificate')buildCertificate();else buildPrint();});window.addEventListener('afterprint',()=>{printMode='card';});
 </script>
 </body></html>
