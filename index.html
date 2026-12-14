@@ -127,6 +127,16 @@ body, input, select, textarea, button {font-family:Amiri, 'Amiri', Arial, serif;
 @media print{html,body{color-scheme:light!important;background:#fff!important}#printReport .certificate-sheet{background:#fff!important;background-image:none!important;min-height:0!important;height:auto!important;break-inside:avoid!important;page-break-inside:avoid!important}#printReport .certificate-sheet *{text-shadow:none!important;filter:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media print{#printReport .print-sheet{box-sizing:border-box;max-width:100%;background-color:#fff!important;color:#1D2739;box-shadow:none;outline:1px solid #BEB39A;outline-offset:-6px} #printReport .certificate-sheet{min-height:235mm!important} }
 .certificate-print-button{background:#BEB39A;color:#1D2739;border:2px solid #1D2739;font-weight:bold}
+
+#f .phrase-panel{margin:5px 0 8px;border:1px solid #D4DFE2;border-radius:9px;background:#F6FAFA;overflow:hidden}
+#f .phrase-panel summary{cursor:pointer;padding:9px 12px;color:#1D2739;font-weight:700;line-height:1.4;font-size:15px;list-style-position:inside}
+#f .phrase-panel[open] summary{background:#D8F0EF;border-bottom:1px solid #D4DFE2}
+#f .grouped-options .chipset,#f .grouped-options .checks{padding:9px;display:flex;flex-wrap:wrap;gap:7px}
+#f .grouped-options .quick-options,#f .phrase-panel .quick-options{padding:8px;margin:0}
+#f .selected-summary{font-size:14px;line-height:1.6;color:#315E8C;padding:3px 6px;overflow-wrap:anywhere}
+#f textarea[name=teacherRole],#f textarea[name=familyRole],#f textarea[name=studentRole],#f textarea[name=method]{min-height:78px;line-height:1.55}
+@media(max-width:700px){#f .phrase-panel summary{font-size:15px}#f .grouped-options .choice-button{max-width:100%;white-space:normal;text-align:right}}
+
 </style>
 </head>
 <body>
@@ -177,10 +187,10 @@ body, input, select, textarea, button {font-family:Amiri, 'Amiri', Arial, serif;
 <section>
 <h2>الأهداف والأدوار وآلية التنفيذ</h2>
 <div class="chipset" id="goals"></div><label>هدف إضافي أو تعديل الأهداف المختارة<textarea name="goalOther" placeholder="أضيفي هدفًا أو عدّلي العبارات المختارة هنا"></textarea></label>
-<label style="margin-top:8px">دور المعلمة<textarea name="teacherRole" placeholder="يمكنك الكتابة أو الاختيار من المقترحات الجاهزة"></textarea></label>
-<label>دور الأسرة<textarea name="familyRole" placeholder="يمكنك الكتابة أو الاختيار من المقترحات الجاهزة"></textarea></label>
-<label>دور الطالبة<textarea name="studentRole" placeholder="اختياري"></textarea></label>
-<label>آلية التنفيذ<textarea name="method" placeholder="خطوات التنفيذ بإيجاز"></textarea></label>
+<label style="margin-top:8px">دور المعلمة<textarea name="teacherRole" placeholder="يمكنك الكتابة أو الاختيار من المقترحات الجاهزة">تحديد أهداف الشراكة وتوضيح المطلوب للأسرة، ومتابعة تنفيذ النشاط وتقديم التغذية الراجعة.</textarea></label>
+<label>دور الأسرة<textarea name="familyRole" placeholder="يمكنك الكتابة أو الاختيار من المقترحات الجاهزة">متابعة الطالبة وتشجيعها، والمشاركة في تنفيذ النشاط وتقديم الدعم اللازم.</textarea></label>
+<label>دور الطالبة<textarea name="studentRole" placeholder="اختياري">تنفيذ النشاط بالتعاون مع الأسرة، وتطبيق المهارة المستهدفة وتوثيق الإنجاز.</textarea></label>
+<label>آلية التنفيذ<textarea name="method" placeholder="خطوات التنفيذ بإيجاز">التواصل مع الأسرة وتوضيح أهداف النشاط، ثم تنفيذه بالتعاون مع الطالبة، ومتابعة المشاركة وتوثيق الشواهد وتقويم الأثر.</textarea></label>
 </section>
 <section class="alt">
 <h2>أبرز ما تميزت به الأسرة</h2>
@@ -301,9 +311,9 @@ function buildPrintOriginal(){
  sec=section(sheet,'الأدوار وآلية التنفيذ');for(let [k,l] of [['teacherRole','دور المعلمة'],['familyRole','دور الأسرة'],['studentRole','دور الطالبة'],['method','آلية التنفيذ']])add(sec,l,v(k),k!=='studentRole');
  sec=section(sheet,'أبرز ما تميزت به الأسرة');add(sec,'التميز',[arr('features'),v('featureOther')].filter(Boolean).join('، '),true);
  sec=section(sheet,'نتائج الشراكة وأثرها');add(sec,'النتائج المحققة',arr('outcomes'),true);add(sec,'مستوى الأثر',v('impactLevel'));add(sec,'الأثر الفعلي',v('impactNote'));add(sec,'التوصيات',[arr('recommendations'),v('recommendOther')].filter(Boolean).join('، '),true);
- if(v('evidenceDesc')||v('evidenceLink')){sec=section(sheet,'الشواهد');add(sec,'الوصف',v('evidenceDesc'));add(sec,'الرابط',v('evidenceLink'));}
+ 
  let signs=make('div','pr-signs','',sheet);for(let [id,l,k] of [['teacherSig','توقيع المعلمة','teacher'],['principalSig','توقيع المديرة','principal'],['familySig','توقيع ولي الأمر','guardian']]){let n=make('div','',l,signs);if(v(k))make('div','',v(k),n);if(staff[id]?.value){let im=make('img','','',n);im.src=staff[id].value;}else make('div','','........................',n);}footer(sheet);
- if(photosData.length||tbody.rows.length){let a=make('article','print-sheet','',host);header(a,'ملحق الشواهد والمشاركات');if(photosData.length){let sec=section(a,'صور الشواهد'),box=make('div','pr-photos','',sec);photosData.forEach((src,i)=>{let fig=make('figure','','',box);let im=make('img','','',fig);im.src=src;make('figcaption','',`شاهد ${i+1}`,fig);});}if(tbody.rows.length){let sec=section(a,'كشف الطالبات والأسر المشاركات'),t=make('table','pr-table','',sec),head=t.createTHead().insertRow();for(let l of ['م','اسم الطالبة','اسم ولي الأمر','التوقيع'])make('th','',l,head);let tb=t.createTBody();[...tbody.rows].forEach((r,i)=>{let row=tb.insertRow();row.insertCell().textContent=toArabicDigits(i+1);row.insertCell().textContent=r.cells[1].querySelector('input').value;row.insertCell().textContent=r.cells[2].querySelector('input').value;let cell=row.insertCell();if(r.dataset.signature){let im=make('img','','',cell);im.src=r.dataset.signature;}});}footer(a);}
+ if(photosData.length||tbody.rows.length||v('evidenceDesc')||v('evidenceLink')){let a=make('article','print-sheet','',host);header(a,'ملحق الشواهد والمشاركات');if(v('evidenceDesc')||v('evidenceLink')){let sec=section(a,'بيانات الشواهد');add(sec,'الوصف',v('evidenceDesc'));add(sec,'الرابط',v('evidenceLink'));}if(photosData.length){let sec=section(a,'صور الشواهد'),box=make('div','pr-photos','',sec);photosData.forEach((src,i)=>{let fig=make('figure','','',box);let im=make('img','','',fig);im.src=src;make('figcaption','',`شاهد ${i+1}`,fig);});}if(tbody.rows.length){let sec=section(a,'كشف الطالبات والأسر المشاركات'),t=make('table','pr-table','',sec),head=t.createTHead().insertRow();for(let l of ['م','اسم الطالبة','اسم ولي الأمر','التوقيع'])make('th','',l,head);let tb=t.createTBody();[...tbody.rows].forEach((r,i)=>{let row=tb.insertRow();row.insertCell().textContent=toArabicDigits(i+1);row.insertCell().textContent=r.cells[1].querySelector('input').value;row.insertCell().textContent=r.cells[2].querySelector('input').value;let cell=row.insertCell();if(r.dataset.signature){let im=make('img','','',cell);im.src=r.dataset.signature;}});}footer(a);}
 }
 
 const phraseSets={
@@ -318,6 +328,19 @@ recommendOther:['استمرار الشراكة مع الأسرة بما يدعم
 function quickField(name,phrases){const field=f.elements.namedItem(name);if(!field)return;const label=field.closest('label');const panel=document.createElement('details');panel.className='phrase-panel no-print';const summary=document.createElement('summary');summary.textContent='اختيار عبارات جاهزة • إضافة أو تعديل';panel.append(summary);const box=document.createElement('div');box.className='quick-options no-print';panel.append(box);const hint=document.createElement('small');hint.className='quick-hint';hint.textContent='اختاري عبارة جاهزة أو أضيفي وعدّلي النص بحرية';box.append(hint);const single=field.tagName==='INPUT';function refresh(){for(const b of box.querySelectorAll('[data-phrase]'))b.setAttribute('aria-pressed',String(single?field.value===b.dataset.phrase:field.value.split('\n').includes(b.dataset.phrase)));}for(const phrase of phrases){const b=document.createElement('button');b.type='button';b.dataset.phrase=phrase;b.textContent='＋ '+phrase;b.onclick=()=>{if(single){field.value=phrase;}else{const lines=field.value.split('\n').filter(Boolean);if(lines.includes(phrase))field.value=lines.filter(x=>x!==phrase).join('\n');else field.value=[...lines,phrase].join('\n');}field.dispatchEvent(new Event('input',{bubbles:true}));};box.append(b);}const edit=document.createElement('button');edit.type='button';edit.className='edit-option';edit.textContent='✎ إضافة أو تعديل';edit.onclick=()=>field.focus();box.append(edit);label.after(panel);field.addEventListener('input',refresh);f.addEventListener('change',refresh);refresh();}
 for(const [name,phrases] of Object.entries(phraseSets))quickField(name,phrases);
 for(const [group,name] of [['areas','areaOther'],['goals','goalOther'],['features','featureOther'],['recommendations','recommendOther']]){const box=document.createElement('div');box.className='quick-options no-print';const b=document.createElement('button');b.type='button';b.className='edit-option';b.textContent='✎ تعديل العبارات المختارة';b.onclick=()=>{const field=f.elements.namedItem(name),checked=[...f.querySelectorAll('input[name="'+group+'"]:checked')];const vals=checked.map(x=>x.value);if(vals.length){field.value=[field.value,...vals].filter(Boolean).join('، ');checked.forEach(x=>x.checked=false);}field.focus();field.dispatchEvent(new Event('input',{bubbles:true}));};const a=document.createElement('button');a.type='button';a.textContent='＋ إضافة عبارة خاصة';a.onclick=()=>f.elements.namedItem(name).focus();box.append(b,a);document.getElementById(group).after(box);}
+
+
+// Compact selection panels, preserving existing form fields and saved selections.
+for(const [group,title] of [['areas','اختيار مجالات الشراكة'],['goals','اختيار الأهداف'],['features','اختيار أوجه تميز الأسرة'],['outcomes','اختيار النتائج المحققة'],['recommendations','اختيار التوصيات']]){
+ const host=document.getElementById(group), panel=document.createElement('details'), summary=document.createElement('summary'), count=document.createElement('span'), selected=document.createElement('div');
+ panel.className='phrase-panel grouped-options no-print';summary.append(document.createTextNode(title+' '),count);panel.append(summary);host.before(panel);
+ const tools=host.nextElementSibling;panel.append(host);if(tools?.classList.contains('quick-options'))panel.append(tools);selected.className='selected-summary';panel.after(selected);
+ function refresh(){const vals=[...host.querySelectorAll('input:checked')].map(x=>x.value);count.textContent=vals.length?'('+toArabicDigits(vals.length)+')':'';selected.textContent=vals.join(' • ');selected.hidden=!vals.length;}
+ f.addEventListener('input',refresh);f.addEventListener('change',refresh);refresh();
+}
+for(const name of ['teacherRole','familyRole','studentRole','method','impactNote']){const field=f.elements.namedItem(name);if(field){field.rows=3;}}
+// Each options panel opens independently, and closes when another is opened.
+for(const panel of f.querySelectorAll('details.phrase-panel'))panel.addEventListener('toggle',()=>{if(panel.open)for(const other of f.querySelectorAll('details.phrase-panel[open]'))if(other!==panel)other.open=false;});
 
 
 
@@ -369,6 +392,30 @@ const isolatedCSS = `
 *{box-sizing:border-box}html,body{margin:0;color-scheme:light!important;background:white!important;color:#1D2739;font-family:Amiri,Arial,serif}body{font-size:14pt;line-height:1.16}#toolbar{position:sticky;top:0;z-index:3;background:#1D2739;color:white;padding:10px;text-align:center;font:16px Arial}button{font:inherit;background:#4BA46E;color:white;border:0;border-radius:8px;padding:12px;margin:4px}#pages{width:180mm;margin:0 auto}.sheet{width:180mm;min-height:226mm;border:1.5pt solid #1D2739;outline:1pt solid #BEB39A;outline-offset:-5px;padding:6mm;background:white;display:flex;flex-direction:column;overflow-wrap:anywhere;margin:8mm auto;color:#1D2739}.sheet.certificate-sheet{min-height:auto;padding-bottom:4mm} .pr-head{display:flex;align-items:center;gap:10px;border-bottom:3px solid #4BA46E;padding-bottom:4px;margin-bottom:5px;font-size:12pt;line-height:1.12}.pr-head img{width:70px;height:54px;object-fit:contain}.pr-title{font-size:18pt;font-weight:bold;text-align:center;color:#1D2739;background:#E8F4F0;border:1px solid #4BA46E;padding:3px}.pr-sub{text-align:center;font-size:12pt;color:#315E8C;margin:2px}.pr-section{margin:3px 0}.pr-section h3{font-size:14pt;line-height:1.12;background:#D8F0EF;border-right:4px solid #4BA46E;margin:0 0 2px;padding:2px 5px}.pr-section:nth-child(even) h3{background:#E5DDFB;border-color:#7B57EA}.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px 8px}.pr-item{font-size:14pt;line-height:1.16;white-space:normal;margin:1px 0}.pr-signs,.cert-signs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;font-size:12pt;border-top:1px solid #BEB39A;padding-top:5px;margin:5px 0}.pr-signs img,.cert-signs img{display:block;max-width:100%;width:100%;height:35px;object-fit:contain}.pr-foot{font-size:9pt;text-align:left;border-top:1px solid #BEB39A;padding-top:3px;margin-top:5mm}.pr-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12pt}.pr-table th,.pr-table td{border:1px solid #A8A8A8;padding:3px}.pr-table th{background:#D8F0EF}.pr-table th:first-child{width:9%}.pr-table img{max-height:35px;max-width:100%;object-fit:contain}.pr-photos{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pr-photos figure{margin:0;border:1px solid #BEB39A;padding:3px}.pr-photos img{width:100%;height:155px;object-fit:contain}.pr-photos figcaption{font-size:12pt}.cert-content{text-align:center;font-size:16pt;line-height:1.55;padding:7mm 4mm 4mm}.cert-title{font-size:25pt;font-weight:bold;background:#E8F4F0;border-top:2px solid #4BA46E;border-bottom:2px solid #BEB39A;padding:4mm;margin:2mm 0}.cert-name{font-size:23pt;font-weight:bold;color:#315E8C;background:#F5F1E9;border:1px solid #BEB39A;padding:3mm;margin:4mm 0}.cert-subline{color:#315E8C;font-size:14pt}.cert-signs{grid-template-columns:1fr 1fr;font-size:14pt;margin:6mm 0}.cert-role{font-weight:bold}.cert-line{min-height:15mm} .compact .pr-item{font-size:12pt;line-height:1.15}.compact .pr-section h3{font-size:13pt}.compact .pr-section{margin:2px 0}.compact .pr-head{font-size:11pt}.compact .pr-signs{font-size:11pt}.compact .pr-title{font-size:16pt}
 body.print-certificate #pages{width:267mm;margin:0 auto}body.print-certificate .sheet.certificate-sheet{width:267mm;min-height:170mm!important;height:auto!important;display:flex;flex-direction:column;justify-content:space-between;padding:8mm 10mm 7mm;margin:8mm auto}body.print-certificate .certificate-sheet .pr-head{margin-bottom:3mm}body.print-certificate .certificate-sheet .cert-content{padding:2mm 12mm 0;line-height:1.3;font-size:15pt;flex:1;display:flex;flex-direction:column;justify-content:center}body.print-certificate .certificate-sheet .cert-title{padding:4mm;margin:0 0 2mm;font-size:23pt}body.print-certificate .certificate-sheet .cert-subline{font-size:13.5pt;margin-bottom:2mm}body.print-certificate .certificate-sheet .cert-name{font-size:21pt;padding:4mm;margin:4mm 0 3mm}body.print-certificate .certificate-sheet .cert-content > div{margin:1mm 0}body.print-certificate .certificate-sheet .cert-signs{margin:4mm 8mm 2mm;gap:14mm;font-size:13pt}body.print-certificate .certificate-sheet .cert-line{min-height:13mm}body.print-certificate .certificate-sheet .pr-foot{margin-top:3mm} @media print{html,body{background:white!important;color:#1D2739!important}#toolbar{display:none!important}#pages{width:180mm;margin:0 auto}.sheet{margin:0 auto!important;min-height:226mm;break-inside:avoid;page-break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet+.sheet{break-before:page;page-break-before:always}.sheet *{print-color-adjust:exact;-webkit-print-color-adjust:exact}.pr-section,.pr-signs,.cert-signs,figure,tr{break-inside:avoid}body.print-card #pages{width:180mm}body.print-certificate #pages{width:267mm}body.print-certificate .sheet.certificate-sheet{width:267mm;min-height:170mm!important;padding:8mm 10mm 7mm} }
 .compact .pr-item{font-size:11pt;line-height:1.26;margin:0;padding:2px 0;border-bottom:0.55pt solid #D7DFE3}.compact .pr-section h3{font-size:13pt;margin-bottom:3px}.compact .pr-section{margin:3px 0}.compact .pr-grid{gap:0 12px;align-items:stretch}.compact .pr-grid .pr-item{padding:2px 0}.compact .pr-section>.pr-item:last-child{border-bottom:0}
+
+body.print-card .sheet.fixed-card{width:180mm;height:228mm;min-height:0!important;padding:5mm;display:block;position:relative;break-inside:avoid;page-break-inside:avoid;overflow:visible}
+body.print-card .fit-space{position:relative;width:100%;height:100%;}
+body.print-card .fit-content{position:absolute;top:0;right:0;width:100%;display:flow-root;transform-origin:top right;}
+body.print-card .fixed-card .pr-head{font-size:10.5pt;margin-bottom:3px;padding-bottom:3px;gap:8px}
+body.print-card .fixed-card .pr-head img{width:66px;height:43px}
+body.print-card .fixed-card .pr-title{font-size:16pt;padding:2px}
+body.print-card .fixed-card .pr-sub{font-size:10pt;margin:2px 0}
+body.print-card .fixed-card .pr-section{margin:2px 0}
+body.print-card .fixed-card .pr-section h3{font-size:11.5pt;line-height:1.1;padding:2px 4px;margin:0 0 1px}
+body.print-card .fixed-card .pr-item{font-size:10.5pt;line-height:1.15;padding:1px 0;margin:0}
+body.print-card .fixed-card .pr-grid{gap:0 8px}
+body.print-card .fixed-card .pr-grid .pr-item{padding:1px 0}
+body.print-card .fixed-card .pr-signs{font-size:10pt;line-height:1.12;margin:3px 0;padding-top:3px;gap:4px}
+body.print-card .fixed-card .pr-signs img{height:29px}
+body.print-card .fixed-card .pr-foot{margin-top:3px;padding-top:2px;font-size:8pt}
+body.print-card .fixed-card .pr-table{font-size:9pt;line-height:1.08}
+body.print-card .fixed-card .pr-table th,body.print-card .fixed-card .pr-table td{padding:1px 3px}
+body.print-card .fixed-card .pr-table img{max-height:18px}
+body.print-card .fixed-card .pr-photos{gap:4px}
+body.print-card .fixed-card .pr-photos figure{padding:2px}
+body.print-card .fixed-card .pr-photos img{height:170px}
+body.print-card .fixed-card .pr-photos figcaption{font-size:9pt}
+@media print{body.print-card .sheet.fixed-card{height:228mm!important;min-height:0!important;margin:0 auto!important;break-after:auto}body.print-card .sheet.fixed-card+.sheet.fixed-card{break-before:page;page-break-before:always}}
 `;
 function openPrintDocument(kind){
  const win=window.open('','_blank');if(!win){alert('اسمحي بفتح نافذة جديدة لعرض مستند الطباعة.');return;}
@@ -376,15 +423,23 @@ function openPrintDocument(kind){
  const source=[...ph.children].map(n=>n.cloneNode(true));ph.replaceChildren();
  const d=win.document;d.open();d.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>'+(kind==='certificate'?'شهادة التكريم':'بطاقة الشراكة الأسرية')+'</title><style>'+isolatedCSS+(kind==='certificate'?'@page{size:A4 landscape;margin:12mm}':'@page{size:A4 portrait;margin:15mm}')+'</style></head><body class="'+(kind==='certificate'?'print-certificate':'print-card')+'"><div id="toolbar"><b>'+(kind==='certificate'?'معاينة شهادة التكريم فقط':'معاينة بطاقة الشراكة فقط')+'</b><br><button id="doPrint" disabled>طباعة / حفظ PDF</button><button id="closePreview">إغلاق المعاينة</button><div id="printStatus">جار تجهيز المعاينة</div></div><div id="pages"></div></body></html>');d.close();
  const pages=d.getElementById('pages'), status=d.getElementById('printStatus'), btn=d.getElementById('doPrint');d.getElementById('closePreview').onclick=()=>win.close();
- const max=238*96/25.4;
- function paginateCard(){pages.replaceChildren();for(const original of source){const head=original.querySelector('.pr-head'), title=original.querySelector('.pr-title'), sub=original.querySelector('.pr-sub'), foot=original.querySelector('.pr-foot');let page,footer,count=0;
- const start=()=>{page=d.createElement('article');page.className='sheet compact';pages.append(page);for(const n of [head,title,sub])if(n)page.append(d.importNode(n,true));footer=foot?d.importNode(foot,true):d.createElement('div');page.append(footer);count=0;};
- const put=(node)=>{let n=d.importNode(node,true);page.insertBefore(n,footer);if(page.scrollHeight>max&&count>0){n.remove();start();page.insertBefore(n,footer);}count++;};
- start();for(const child of [...original.children]){if([head,title,sub,foot].includes(child))continue;const photos=child.querySelector('.pr-photos'),table=child.querySelector('.pr-table');if(photos&&photos.children.length>2){const arr=[...photos.children];for(let i=0;i<arr.length;i+=2){const n=child.cloneNode(false);n.append(child.querySelector('h3').cloneNode(true));const b=photos.cloneNode(false);arr.slice(i,i+2).forEach(x=>b.append(x.cloneNode(true)));n.append(b);put(n);}continue;}if(table&&table.tBodies[0].rows.length>8){const arr=[...table.tBodies[0].rows];for(let i=0;i<arr.length;i+=8){const n=child.cloneNode(false);n.append(child.querySelector('h3').cloneNode(true));const t=table.cloneNode(false);t.append(table.tHead.cloneNode(true));const b=t.createTBody();arr.slice(i,i+8).forEach(x=>b.append(x.cloneNode(true)));n.append(t);put(n);}continue;}const n=child.cloneNode(true);for(const item of n.querySelectorAll('.pr-item'))for(const txt of [...item.childNodes])if(txt.nodeType===3)txt.textContent=txt.textContent.replace(/\s*\n\s*/g,' ؛ ');put(n);}}
- status.textContent='عدد صفحات بطاقة الشراكة: '+pages.children.length;btn.disabled=false;}
+ function paginateCard(){
+ pages.replaceChildren();let smallest=1;
+ for(const original of source){
+ const page=d.createElement('article');page.className='sheet compact fixed-card';pages.append(page);
+ const space=d.createElement('div');space.className='fit-space';page.append(space);
+ const content=d.createElement('div');content.className='fit-content';space.append(content);
+ for(const child of original.children)content.append(d.importNode(child,true));
+ const photos=content.querySelector('.pr-photos');if(photos){const count=photos.children.length;const table=content.querySelector('.pr-table');photos.style.gridTemplateColumns='repeat('+ (count>4?3:2) +',1fr)';for(const img of photos.querySelectorAll('img'))img.style.height=(table?Math.max(48,Math.min(120,Math.floor(220/Math.ceil(count/(count>4?3:2))))):Math.max(55,Math.min(280,Math.floor(580/Math.ceil(count/(count>4?3:2))))))+'px';}
+ for(const item of content.querySelectorAll('.pr-item'))for(const txt of [...item.childNodes])if(txt.nodeType===3)txt.textContent=txt.textContent.replace(/\s*\n\s*/g,' ؛ ');
+ let ratio=Math.min(1,(space.clientHeight-5)/Math.max(1,content.scrollHeight));
+ content.style.transform='scale('+ratio+')';smallest=Math.min(smallest,ratio);
+ }
+ status.textContent='عدد صفحات بطاقة الشراكة: '+pages.children.length+(smallest<.75?' — المحتوى كثيف؛ قد تصبح الكتابة صغيرة. راجعي المعاينة قبل الطباعة.':'');btn.disabled=false;
+ }
  function renderCertificate(){pages.replaceChildren();const article=source[0]?d.importNode(source[0],true):d.createElement('article');article.classList.add('sheet','certificate-sheet');pages.append(article);status.textContent='معاينة شهادة التكريم';btn.disabled=false;}
  function render(){if(kind==='certificate')renderCertificate();else paginateCard();}
- render();const fonts=d.fonts?d.fonts.ready:Promise.resolve();Promise.race([fonts,new Promise(r=>setTimeout(r,1800))]).then(()=>{if(!win.closed)render();});btn.onclick=()=>{win.focus();win.print();};
+ render();const fonts=d.fonts?d.fonts.ready:Promise.resolve();Promise.race([fonts,new Promise(r=>setTimeout(r,1800))]).then(()=>{if(!win.closed)render();});btn.onclick=()=>{if(kind!=='certificate')paginateCard();win.focus();win.print();};
  }catch(err){win.close();alert('تعذر تجهيز مستند الطباعة: '+err.message);}
 }
 
