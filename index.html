@@ -203,7 +203,7 @@ body, input, select, textarea, button {font-family:Amiri, 'Amiri', Arial, serif;
 <div class="impact">
 <label>مستوى الأثر<select name="impactLevel"><option value="">اختاري</option><option>مرتفع</option><option>متوسط</option><option>يحتاج إلى تعزيز</option></select></label>
 <label>أثر الشراكة الفعلي<textarea name="impactNote" placeholder="مثال: تحسن أداء الطالبة وازداد تفاعل الأسرة"></textarea></label>
-<p>نسبة تحقق المؤشرات المحددة: <b id="percent">٠٪</b></p>
+<label>نسبة تحقق النتائج (اختياري)<select name="outcomePercent" id="outcomePercent"><option value="">اختاري النسبة</option><option value="٠٪">٠٪</option><option value="٥٪">٥٪</option><option value="١٠٪">١٠٪</option><option value="١٥٪">١٥٪</option><option value="٢٠٪">٢٠٪</option><option value="٢٥٪">٢٥٪</option><option value="٣٠٪">٣٠٪</option><option value="٣٥٪">٣٥٪</option><option value="٤٠٪">٤٠٪</option><option value="٤٥٪">٤٥٪</option><option value="٥٠٪">٥٠٪</option><option value="٥٥٪">٥٥٪</option><option value="٦٠٪">٦٠٪</option><option value="٦٥٪">٦٥٪</option><option value="٧٠٪">٧٠٪</option><option value="٧٥٪">٧٥٪</option><option value="٨٠٪">٨٠٪</option><option value="٨٥٪">٨٥٪</option><option value="٩٠٪">٩٠٪</option><option value="٩٥٪">٩٥٪</option><option value="١٠٠٪">١٠٠٪</option></select></label>
 </div>
 </section>
 <section class="alt">
@@ -280,7 +280,7 @@ function drawPhotos(){let box=document.getElementById('evidence'); box.innerHTML
 document.getElementById('photos').onchange=e=>{[...e.target.files].forEach(file=>{let r=new FileReader(); r.onload=()=>{photosData.push(r.result); drawPhotos(); updateAll();}; r.readAsDataURL(file);}); e.target.value='';};
 function updateSchool(){document.getElementById('districtPrint').textContent=f.district.value||'إدارة تعليم جدة'; let school=f.school.value||'الثانوية الثانية والأربعون'; if(document.getElementById('toggleOtherSchool').checked && f.otherSchool.value.trim()) school=f.otherSchool.value.trim(); document.getElementById('schoolPrintHeader').textContent=school;}
 function checkedCount(name){return [...f.querySelectorAll(`input[name="${name}"]:checked`)].length;}
-function updatePercent(){let total=f.querySelectorAll('input[name="outcomes"]').length, c=checkedCount('outcomes'); document.getElementById('percent').textContent= total? toArabicDigits(Math.round(c*100/total))+'٪':'٠٪';}
+
 function signedInfo(){let signed=[...tbody.rows].filter(r=>r.dataset.signature).length; document.getElementById('signedCount').textContent=`الموقّعات/الموقّعين: ${toArabicDigits(signed)} من ${toArabicDigits(tbody.rows.length)}`;}
 function collect(){return {kind:'card',fields:Object.fromEntries(new FormData(f).entries()),groups:{areas:[...f.querySelectorAll('input[name="areas"]:checked')].map(x=>x.value),goals:[...f.querySelectorAll('input[name="goals"]:checked')].map(x=>x.value),features:[...f.querySelectorAll('input[name="features"]:checked')].map(x=>x.value),outcomes:[...f.querySelectorAll('input[name="outcomes"]:checked')].map(x=>x.value),recommendations:[...f.querySelectorAll('input[name="recommendations"]:checked')].map(x=>x.value)},evidence:photosData,students:[...tbody.rows].map(r=>({name:r.cells[1].querySelector('input').value,family:r.cells[2].querySelector('input').value,signature:r.dataset.signature||''})),staff:{teacherSig:staff.teacherSig?.value||'',principalSig:staff.principalSig?.value||'',familySig:staff.familySig?.value||''},otherSchoolEnabled:document.getElementById('toggleOtherSchool').checked};}
 function restore(data){if(!data||data.kind==='certificate'||!data.fields||!data.groups||!Array.isArray(data.students))throw Error('wrong file');f.reset(); if(data.fields) for(const [k,v] of Object.entries(data.fields)) if(f.elements[k] && !['areas','goals','features','outcomes','recommendations'].includes(k)) f.elements[k].value=v; ['areas','goals','features','outcomes','recommendations'].forEach(name=>{f.querySelectorAll(`input[name="${name}"]`).forEach(ch=>ch.checked=(data.groups?.[name]||[]).includes(ch.value));}); document.getElementById('toggleOtherSchool').checked=!!data.otherSchoolEnabled; document.getElementById('otherSchool').disabled=!data.otherSchoolEnabled; photosData=Array.isArray(data.evidence)?data.evidence.filter(v=>/^data:image\//.test(v)):[]; drawPhotos(); tbody.innerHTML=''; (data.students||[]).forEach(addStudent); for(const id of Object.keys(staff)){staff[id].clear();if(data.staff?.[id])staff[id].load(data.staff[id]);} updateAll(); f.dispatchEvent(new Event('change'));}
@@ -298,7 +298,7 @@ function syncCalendar(){const hij=f.elements.namedItem('calendar').value==='hijr
 function setCardDate(today=false){const d=f.elements.namedItem("date"),h=f.elements.namedItem("hijri"),day=f.elements.namedItem("day");if(today){const n=new Date();d.value=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");}if(!d.value)return;const n=new Date(d.value+"T12:00:00");const dn=new Intl.DateTimeFormat("ar-SA",{weekday:"long"}).format(n).replace("الإثنين","الاثنين");if(![...day.options].some(o=>o.value===dn))day.add(new Option(dn,dn));day.value=dn;try{h.value=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"}).format(n);}catch(e){h.value="";}}
 function preferredDate(){const v=k=>f.elements.namedItem(k)?.value?.trim()||'';const hij=v('hijri');if(hij&&v('calendar')==='hijri')return hij.replace(/\s*هـ\s*$/,'')+' هـ';const g=v('date');if(!g)return '';try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory',{day:'numeric',month:'numeric',year:'numeric'}).format(new Date(g+'T12:00:00'))+' م';}catch(e){return g+' م';}}
 function newCard(){if(confirm('بدء بطاقة جديدة؟')){f.reset(); document.getElementById('toggleOtherSchool').checked=false; document.getElementById('otherSchool').disabled=true; photosData=[]; drawPhotos(); tbody.innerHTML=''; ['teacherSig','principalSig','familySig'].forEach(id=>staff[id]&&staff[id].clear()); document.getElementById('status').textContent=''; f.school.value='الثانوية الثانية والأربعون'; f.district.value='إدارة تعليم جدة'; f.elements.namedItem('calendar').value='hijri'; setCardDate(true); updateAll(); f.dispatchEvent(new Event('change'));}}
-function updateAll(){updateSchool(); updatePercent(); signedInfo(); syncCalendar();}
+function updateAll(){updateSchool(); signedInfo(); syncCalendar();}
 for(const id of ['teacherSig','principalSig','familySig']){let host=document.getElementById(id), c=document.createElement('canvas'), im=document.createElement('img'), tools=document.createElement('div'); c.width=600; c.height=180; im.className='sigprint'; tools.className='no-print'; host.append(c,im,tools); let ctx=c.getContext('2d'); ctx.lineWidth=4; ctx.lineCap='round'; ctx.strokeStyle='#1D2739'; let drawing=false; const point=e=>{let r=c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];}; const finish=()=>{if(drawing) drawing=false; im.src=c.toDataURL(); staff[id].value=im.src;}; staff[id]={value:'',clear(){ctx.clearRect(0,0,c.width,c.height); im.removeAttribute('src'); this.value='';},load(src){this.clear(); if(!src) return; let pic=new Image(); pic.onload=()=>{fit(ctx,pic,c); finish();}; pic.src=src;}}; c.onpointerdown=e=>{e.preventDefault(); c.setPointerCapture(e.pointerId); drawing=true; let [x,y]=point(e); ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+.1,y+.1); ctx.stroke();}; c.onpointermove=e=>{if(drawing){ctx.lineTo(...point(e)); ctx.stroke();}}; c.onpointerup=finish; c.onpointercancel=finish; [['إرفاق توقيع من الجهاز',()=>pickImage(src=>staff[id].load(src))],['مسح التوقيع',()=>staff[id].clear()]].forEach(([t,fn])=>{let b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=fn; tools.append(b);});}
 ['input','change'].forEach(ev=>f.addEventListener(ev,updateAll));
 document.getElementById('gregBtn').onclick=()=>{f.elements.namedItem('calendar').value='gregory';setCardDate();syncCalendar();};document.getElementById('hijBtn').onclick=()=>{f.elements.namedItem('calendar').value='hijri';setCardDate();syncCalendar();};f.elements.namedItem('calendar').value='hijri';setCardDate(true);f.elements.namedItem('date').addEventListener('change',()=>{setCardDate();updateAll();});updateAll();
@@ -310,7 +310,7 @@ function buildPrintOriginal(){
  sec=section(sheet,'مجالات الشراكة والأهداف');add(sec,'المجالات',[arr('areas'),v('areaOther')].filter(Boolean).join('، '),true);add(sec,'الأهداف',[arr('goals'),v('goalOther')].filter(Boolean).join('، '),true);
  sec=section(sheet,'الأدوار وآلية التنفيذ');for(let [k,l] of [['teacherRole','دور المعلمة'],['familyRole','دور الأسرة'],['studentRole','دور الطالبة'],['method','آلية التنفيذ']])add(sec,l,v(k),k!=='studentRole');
  sec=section(sheet,'أبرز ما تميزت به الأسرة');add(sec,'التميز',[arr('features'),v('featureOther')].filter(Boolean).join('، '),true);
- sec=section(sheet,'نتائج الشراكة وأثرها');add(sec,'النتائج المحققة',arr('outcomes'),true);add(sec,'مستوى الأثر',v('impactLevel'));add(sec,'الأثر الفعلي',v('impactNote'));add(sec,'التوصيات',[arr('recommendations'),v('recommendOther')].filter(Boolean).join('، '),true);
+ sec=section(sheet,'نتائج الشراكة وأثرها');add(sec,'النتائج المحققة',arr('outcomes'),true);add(sec,'نسبة تحقق النتائج',v('outcomePercent'));add(sec,'مستوى الأثر',v('impactLevel'));add(sec,'الأثر الفعلي',v('impactNote'));add(sec,'التوصيات',[arr('recommendations'),v('recommendOther')].filter(Boolean).join('، '),true);
  
  let signs=make('div','pr-signs','',sheet);for(let [id,l,k] of [['teacherSig','توقيع المعلمة','teacher'],['principalSig','توقيع المديرة','principal'],['familySig','توقيع ولي الأمر','guardian']]){let n=make('div','',l,signs);if(v(k))make('div','',v(k),n);if(staff[id]?.value){let im=make('img','','',n);im.src=staff[id].value;}else make('div','','........................',n);}footer(sheet);
  if(photosData.length||tbody.rows.length||v('evidenceDesc')||v('evidenceLink')){let a=make('article','print-sheet','',host);header(a,'ملحق الشواهد والمشاركات');if(v('evidenceDesc')||v('evidenceLink')){let sec=section(a,'بيانات الشواهد');add(sec,'الوصف',v('evidenceDesc'));add(sec,'الرابط',v('evidenceLink'));}if(photosData.length){let sec=section(a,'صور الشواهد'),box=make('div','pr-photos','',sec);photosData.forEach((src,i)=>{let fig=make('figure','','',box);let im=make('img','','',fig);im.src=src;make('figcaption','',`شاهد ${i+1}`,fig);});}if(tbody.rows.length){let sec=section(a,'كشف الطالبات والأسر المشاركات'),t=make('table','pr-table','',sec),head=t.createTHead().insertRow();for(let l of ['م','اسم الطالبة','اسم ولي الأمر','التوقيع'])make('th','',l,head);let tb=t.createTBody();[...tbody.rows].forEach((r,i)=>{let row=tb.insertRow();row.insertCell().textContent=toArabicDigits(i+1);row.insertCell().textContent=r.cells[1].querySelector('input').value;row.insertCell().textContent=r.cells[2].querySelector('input').value;let cell=row.insertCell();if(r.dataset.signature){let im=make('img','','',cell);im.src=r.dataset.signature;}});}footer(a);}
@@ -416,12 +416,31 @@ body.print-card .fixed-card .pr-photos figure{padding:2px}
 body.print-card .fixed-card .pr-photos img{height:170px}
 body.print-card .fixed-card .pr-photos figcaption{font-size:9pt}
 @media print{body.print-card .sheet.fixed-card{height:228mm!important;min-height:0!important;margin:0 auto!important;break-after:auto}body.print-card .sheet.fixed-card+.sheet.fixed-card{break-before:page;page-break-before:always}}
+
+/* Certificate-only safe printable frame: no overflowing flex/min-height. */
+body.print-certificate #pages{width:245mm;max-width:none}
+body.print-certificate .sheet.certificate-sheet{width:245mm;height:140mm!important;min-height:0!important;max-height:140mm!important;padding:6mm 8mm;display:block;position:relative;overflow:hidden;break-inside:avoid;page-break-inside:avoid;outline:none;box-shadow:inset 0 0 0 2px white,inset 0 0 0 3px #BEB39A}
+body.print-certificate.cert-portrait #pages{width:165mm}
+body.print-certificate.cert-portrait .sheet.certificate-sheet{width:165mm;height:220mm!important;max-height:220mm!important;padding:8mm}
+body.print-certificate .cert-fit-space{position:relative;width:100%;height:100%;overflow:hidden}
+body.print-certificate .cert-fit-content{position:absolute;top:0;right:0;width:100%;display:flex;flex-direction:column;transform-origin:top right;min-height:0}
+body.print-certificate .certificate-sheet .cert-content{flex:none;padding:1mm 6mm 0;line-height:1.24}
+body.print-certificate .certificate-sheet .cert-title{padding:2mm;margin:0 0 1mm}
+body.print-certificate .certificate-sheet .cert-name{padding:2mm;margin:2mm 0}
+body.print-certificate .certificate-sheet .cert-signs{margin:2mm 5mm 1mm;gap:8mm}
+body.print-certificate .certificate-sheet .pr-foot{margin-top:2mm}
+body.print-certificate.cert-portrait .certificate-sheet .cert-content{padding:5mm 2mm;line-height:1.5}
+body.print-certificate.cert-portrait .certificate-sheet .cert-title{padding:4mm}
+body.print-certificate.cert-portrait .certificate-sheet .cert-name{padding:4mm;margin:5mm 0}
+body.print-certificate.cert-portrait .certificate-sheet .cert-signs{margin:7mm 2mm 3mm}
+#certOrientation{font:inherit;padding:9px;border-radius:6px;margin:4px;color:#1D2739;background:white}
+@media print{body.print-certificate #pages{margin:0 auto!important}body.print-certificate .sheet.certificate-sheet{margin:0 auto!important;break-before:auto;break-after:auto;page-break-after:auto;page-break-before:auto}body.print-certificate{padding:0!important;margin:0!important}}
 `;
 function openPrintDocument(kind){
  const win=window.open('','_blank');if(!win){alert('اسمحي بفتح نافذة جديدة لعرض مستند الطباعة.');return;}
  try{if(kind==='certificate')buildCertificate();else buildPrintOriginal();
  const source=[...ph.children].map(n=>n.cloneNode(true));ph.replaceChildren();
- const d=win.document;d.open();d.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>'+(kind==='certificate'?'شهادة التكريم':'بطاقة الشراكة الأسرية')+'</title><style>'+isolatedCSS+(kind==='certificate'?'@page{size:A4 landscape;margin:12mm}':'@page{size:A4 portrait;margin:15mm}')+'</style></head><body class="'+(kind==='certificate'?'print-certificate':'print-card')+'"><div id="toolbar"><b>'+(kind==='certificate'?'معاينة شهادة التكريم فقط':'معاينة بطاقة الشراكة فقط')+'</b><br><button id="doPrint" disabled>طباعة / حفظ PDF</button><button id="closePreview">إغلاق المعاينة</button><div id="printStatus">جار تجهيز المعاينة</div></div><div id="pages"></div></body></html>');d.close();
+ const d=win.document;d.open();d.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>'+(kind==='certificate'?'شهادة التكريم':'بطاقة الشراكة الأسرية')+'</title><style>'+isolatedCSS+(kind==='certificate'?'@page{size:A4 landscape;margin:15mm}':'@page{size:A4 portrait;margin:15mm}')+'</style></head><body class="'+(kind==='certificate'?'print-certificate':'print-card')+'"><div id="toolbar"><b>'+(kind==='certificate'?'معاينة شهادة التكريم فقط':'معاينة بطاقة الشراكة فقط')+'</b><br><button id="doPrint" disabled>طباعة / حفظ PDF</button><button id="closePreview">إغلاق المعاينة</button><div id="printStatus">جار تجهيز المعاينة</div></div><div id="pages"></div></body></html>');d.close();
  const pages=d.getElementById('pages'), status=d.getElementById('printStatus'), btn=d.getElementById('doPrint');d.getElementById('closePreview').onclick=()=>win.close();
  function paginateCard(){
  pages.replaceChildren();let smallest=1;
@@ -437,9 +456,23 @@ function openPrintDocument(kind){
  }
  status.textContent='عدد صفحات بطاقة الشراكة: '+pages.children.length+(smallest<.75?' — المحتوى كثيف؛ قد تصبح الكتابة صغيرة. راجعي المعاينة قبل الطباعة.':'');btn.disabled=false;
  }
- function renderCertificate(){pages.replaceChildren();const article=source[0]?d.importNode(source[0],true):d.createElement('article');article.classList.add('sheet','certificate-sheet');pages.append(article);status.textContent='معاينة شهادة التكريم';btn.disabled=false;}
+ let orientation='landscape';
+ if(kind==='certificate'){
+ const sel=d.createElement('select');sel.id='certOrientation';sel.setAttribute('aria-label','اتجاه طباعة الشهادة');
+ for(const [value,label] of [['landscape','عرضي (أفقي)'],['portrait','طولي (عمودي)']]){const option=d.createElement('option');option.value=value;option.textContent=label;sel.append(option);}
+ d.getElementById('toolbar').insertBefore(sel,btn);sel.onchange=()=>{orientation=sel.value;renderCertificate();};
+ }
+ function renderCertificate(){
+ d.body.classList.toggle('cert-portrait',orientation==='portrait');let ps=d.getElementById('certificatePageSize');if(!ps){ps=d.createElement('style');ps.id='certificatePageSize';d.head.append(ps);}ps.textContent='@page{size:A4 '+orientation+';margin:15mm}';
+ pages.replaceChildren();const article=d.createElement('article');article.className='sheet certificate-sheet';pages.append(article);
+ const space=d.createElement('div');space.className='cert-fit-space';article.append(space);const content=d.createElement('div');content.className='cert-fit-content';space.append(content);
+ if(source[0])for(const child of source[0].children)content.append(d.importNode(child,true));
+ const fit=()=>{content.style.transform='none';const ratio=Math.min(1,(space.clientHeight-8)/Math.max(1,content.scrollHeight));content.style.transform='scale('+ratio+')';content.style.top=Math.max(0,(space.clientHeight-content.scrollHeight*ratio)/2)+'px';content.style.right=Math.max(0,(space.clientWidth-content.offsetWidth*ratio)/2)+'px';};
+ fit();for(const img of content.querySelectorAll('img'))if(!img.complete)img.addEventListener('load',fit,{once:true});
+ status.textContent='شهادة التكريم: صفحة واحدة — '+(orientation==='portrait'?'طولي':'عرضي')+'؛ اختاري الاتجاه نفسه في إعدادات الطابعة.';btn.disabled=false;
+ }
  function render(){if(kind==='certificate')renderCertificate();else paginateCard();}
- render();const fonts=d.fonts?d.fonts.ready:Promise.resolve();Promise.race([fonts,new Promise(r=>setTimeout(r,1800))]).then(()=>{if(!win.closed)render();});btn.onclick=()=>{if(kind!=='certificate')paginateCard();win.focus();win.print();};
+ render();const fonts=d.fonts?d.fonts.ready:Promise.resolve();Promise.race([fonts,new Promise(r=>setTimeout(r,1800))]).then(()=>{if(!win.closed)render();});btn.onclick=()=>{if(kind==='certificate')renderCertificate();else paginateCard();win.focus();win.print();};
  }catch(err){win.close();alert('تعذر تجهيز مستند الطباعة: '+err.message);}
 }
 
